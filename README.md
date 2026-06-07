@@ -96,6 +96,6 @@ The system aims to simplify meeting coordination, reduce scheduling conflicts, a
 
 ## 👩‍💻 Developed By
 
-**Sam Novel Price**
+Neha PJ 
 
-Mini Project
+Mini Project 2024-2025
