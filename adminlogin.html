@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .error { color: red; font-size: 14px; display: none; }
+        .login-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); width: 350px; margin: auto; }
+        section { display: flex; justify-content: center; align-items: center; height: 100vh; background: url(img/Meeting.jpeg) center/cover; }
+    </style>
+</head>
+<body>
+  
+  <section id="loginSec">
+    <div class="login-box">
+      <h3>Admin Login</h3>
+      <form id="loginForm" action="adminlogin.php" method="post">
+        
+        <input type="text" name="uname" id="uname" placeholder="Enter Name">
+        <span id="nameError" class="error">Name must be at least 3 letters</span>
+
+        <input type="password" name="password" id="password" placeholder="Enter Password">
+        <span id="passwordError" class="error"></span>
+
+        <input type="submit" value="Login">
+      </form>
+    </div>
+  </section>
+  <script>
+    $(document).ready(function () {
+        $("#loginForm").on("submit", function (event) {
+            let isValid = true;
+            let uname = $("#uname").val().trim();
+            let password = $("#password").val().trim();
+
+            // Reset all errors
+            $(".error").hide();
+
+            // Username validation
+            if (uname.length < 3 || !/^[a-zA-Z0-9]+$/.test(uname)) {
+                $("#nameError").text("Name must be at least 3 characters long and contain only letters or numbers.").show();
+                isValid = false;
+            }
+
+            // Password validation
+            let passwordErrors = [];
+            if (password.length < 8) passwordErrors.push("At least 8 characters.");
+            if (!/[A-Z]/.test(password)) passwordErrors.push("Include an uppercase letter.");
+            if (!/[a-z]/.test(password)) passwordErrors.push("Include a lowercase letter.");
+            if (!/\d/.test(password)) passwordErrors.push("Include a number.");
+            if (!/[!@#$%^&*]/.test(password)) passwordErrors.push("Include a special character (!@#$%^&*).");
+
+            if (passwordErrors.length > 0) {
+                $("#passwordError").html(passwordErrors.join("<br>")).show();
+                isValid = false;
+            }
+
+            // Prevent form submission if validation fails
+            if (!isValid) {
+                event.preventDefault();
+            }
+        });
+    });
+</script>
+</body>
+</html>
